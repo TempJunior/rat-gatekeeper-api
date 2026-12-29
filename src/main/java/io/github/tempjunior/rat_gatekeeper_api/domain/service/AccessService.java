@@ -22,7 +22,8 @@ public class AccessService {
     private final FaceEngineClient engineClient;
 
     public AccessResult check(String email, MultipartFile file){
-        var person = personRepository.findByEmail(email)
+        var normalized = email.trim().toLowerCase();
+        var person = personRepository.findByEmail(normalized)
                 .orElseThrow(() -> new ApiException(404, "USUARIO_NOT_FOUND", "Não foi encontrado o usuario com o email informado."));
         validator.validaAtivo(person);
         validator.validaSeTemEmbedding(person);
