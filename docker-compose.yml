@@ -20,5 +20,37 @@ services:
       timeout: 5s
       retries: 5
 
+  rat-engine:
+    build:
+      context: ./rat-like-face-engine
+      dockerfile: Dockerfile
+    container_name: rat-engine
+    ports:
+      - "8002:8000"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gatekeeper:
+    build:
+      context: ./rat-gatekeeper-api
+      dockerfile: Dockerfile
+    container_name: rat-gatekeeper
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/rat-like-face
+      RAT_ENGINE_URL: http://rat-engine:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/v1/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
