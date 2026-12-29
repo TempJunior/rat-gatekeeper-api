@@ -19,7 +19,7 @@ spring:
     openfeign:
       client:
         config:
-          rat-engine:
+          engine:
             connect-timeout: 2000
             read-timeout: 15000
 
